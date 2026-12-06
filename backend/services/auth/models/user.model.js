@@ -11,7 +11,7 @@ const userSchema = new mongoose.Schema({
         required:true
     },
     email:{
-        type:true,
+        type:String,
         required:true,
         unique:true
     },
