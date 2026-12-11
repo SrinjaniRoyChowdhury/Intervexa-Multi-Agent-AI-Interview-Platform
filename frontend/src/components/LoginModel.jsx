@@ -1,8 +1,25 @@
 import { motion } from "framer-motion";
 import { FiX } from "react-icons/fi";
 import { FcGoogle } from "react-icons/fc";
+import { signInWithPopup } from "firebase/auth";
+import { auth, provider } from "../utils/firebase";
+import api from "../utils/axios";
 
 function LoginModel({ onClose }) {
+
+    const handleGoogleAuth = async () => {
+        try {
+            const result = await signInWithPopup(auth, provider)
+            const token = await result.user.getIdToken()
+
+            const response = await api.post("/api/auth/login", {token})
+            console.log(response)
+
+            onClose()
+        } catch (error) {
+            console.log(error)
+        }
+    }
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-md px-4">
       <div className="relative w-full max-w-sm bg-[#F28C28] border border-[#1B2A4A]/10 rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(27,42,74,0.3)]">
@@ -25,11 +42,12 @@ function LoginModel({ onClose }) {
             </span>
           </h2>
           <p className="text-white/45 text-center text-xs">
-            Continue tour AI interview journey
+            Continue your AI interview journey
           </p>
 
           <div className="mt-7">
             <motion.button
+            onClick={handleGoogleAuth}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
               className="w-full flex items-center justify-center gap-3 py-3 rounded-xl border border-white/15 bg-white/70 backdrop-blur-md hover:bg-white/[0.50] shadow-inner transition-all"
