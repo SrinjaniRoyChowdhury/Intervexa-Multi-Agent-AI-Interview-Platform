@@ -4,7 +4,7 @@ import { FaArrowRight } from "react-icons/fa";
 import LoginModel from "../components/LoginModel";
 import { useState } from "react";
 
-function Home() {
+function Home({ setUser }) {
   const [showLogin, setShowLogin] = useState(false)
   return (
     <div className="bg-[#EBD5B3] text-[#0A0A0A] font-sans min-h-screen overflow-x-hidden">
@@ -37,7 +37,7 @@ function Home() {
       {/* Main area */}
       <section className="relative pt-20 pb-14 overflow-hidden bg-[#ebd7b9]"></section>
 
-      {showLogin&& <LoginModel onClose={()=>setShowLogin(false)} />}
+      {showLogin&& <LoginModel onClose={()=>setShowLogin(false)} setUser={setUser} />}
     </div>
   );
 }
