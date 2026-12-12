@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+*{
+  scroll-behavior: smooth;
+}
+
+body{
+    background-color:#EBD5B3
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1B2A4A;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: white;
+  border-radius: 10px;
+}
+
 /* 
 • Navy: #1B2A4A
 • Sand: #EBD5B3
