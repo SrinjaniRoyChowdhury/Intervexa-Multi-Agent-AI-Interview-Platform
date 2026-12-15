@@ -16,7 +16,7 @@ const app=express()
 app.use(express.json())
 app.use(cookieParser())
 
-const PORT= process.env.PORT || 6000
+const PORT= process.env.PORT || 6001
 
 app.get("/", (req,res)=>{
     res.send("Hello from Auth-Service!")
