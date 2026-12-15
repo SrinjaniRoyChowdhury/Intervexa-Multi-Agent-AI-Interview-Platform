@@ -3,10 +3,15 @@ import Home from "./pages/Home"
 import Dashboard from "./pages/Dashboard"
 import { useEffect, useState } from "react"
 import { getCurrentUser } from "./apis/user.api"
+import Scorer from "./pages/Scorer.jsx"
+import { getResume } from "./apis/resume.api.js"
+import { useDispatch } from "react-redux"
+import { setResume } from "./redux/resumeSlice.js"
 
 function App() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
+  const dispatch = useDispatch()
 
   useEffect(()=>{
     const getUser = async () => {
@@ -16,6 +21,15 @@ function App() {
     }
 
     getUser()
+  },[])
+
+  useEffect(()=>{
+    const getResumeData = async () => {
+      const result = await getResume()
+      dispatch(setResume(result.data))
+    }
+    
+    getResumeData()
   },[])
 
   if(loading) {
@@ -34,6 +48,9 @@ function App() {
             />
             <Route path='/dashboard' element={
               user ? <Dashboard user={user} setUser={setUser} /> : <Navigate to="/" replace />}
+              /> 
+              <Route path='/scorer' element={
+              user ? <Scorer user={user} setUser={setUser} /> : <Navigate to="/" replace />}
               /> 
           </Routes>
         </>
