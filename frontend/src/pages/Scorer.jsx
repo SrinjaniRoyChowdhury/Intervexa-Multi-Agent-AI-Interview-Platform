@@ -70,7 +70,7 @@ const Navbar = ({ label }) => {
       initial={{ opacity: 0, y: -60 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
-      className="fixed inset-x-0 top-0 z-20 border-b bg-[#e8d7bf] border-[#1B2A4A]/10 backdrop-blur-xl"
+      className="fixed inset-x-0 top-0 z-20 border-b bg-white/80 border-[#1B2A4A]/10 backdrop-blur-xl"
     >
       <div className="mx-auto flex h-12 max-w-7xl items-center justify-start px-3 sm:px-5">
         <div
