@@ -1,5 +1,6 @@
 import { FiDownload } from "react-icons/fi";
 import { useReactToPrint } from "react-to-print";
+import { useCoins } from "../../apis/user.api";
 
 function DownloadBtn({ docRef, user, setUser }) {
   const handlePdf = useReactToPrint({
@@ -8,7 +9,24 @@ function DownloadBtn({ docRef, user, setUser }) {
   });
 
   const handleDownload = async () => {
-    handlePdf();
+    try {
+      const coinResponse = await useCoins({coins:10, action:"resume-builder"})
+
+      setUser((prev)=>({
+        ...prev, interviewCoin:coinResponse?.interviewCoin
+      }))
+
+      handlePdf()
+    } catch (error) {
+      if(error.resonse?.status === 403) {
+        return alert("Not enough Interview Coins.");
+      }
+
+      alert(
+        error.resonse?.data?.message || 
+        "Something went wrong."
+      );
+    }
   };
   return (
     <button
