@@ -11,10 +11,6 @@ export const getCurrentUser = async () => {
 }
 
 export const useCoins = async (data) =>  {
-    try {
-        const response = await api.post("/api/auth/use-coins", data)
-        return response.data
-    } catch (error) {
-        return null
-    }
+    const response = await api.post("/api/auth/use-coins", data)
+    return response.data
 }

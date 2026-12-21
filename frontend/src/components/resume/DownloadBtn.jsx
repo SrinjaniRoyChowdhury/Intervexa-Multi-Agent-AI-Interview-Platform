@@ -18,12 +18,12 @@ function DownloadBtn({ docRef, user, setUser }) {
 
       handlePdf()
     } catch (error) {
-      if(error.resonse?.status === 403) {
+      if(error.response?.status === 403) {
         return alert("Not enough Interview Coins.");
       }
 
       alert(
-        error.resonse?.data?.message || 
+        error.response?.data?.message || 
         "Something went wrong."
       );
     }

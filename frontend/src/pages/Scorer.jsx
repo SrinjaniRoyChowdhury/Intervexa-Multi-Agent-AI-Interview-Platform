@@ -90,7 +90,7 @@ const Navbar = ({ label }) => {
   );
 };
 
-function Scorer(user, setUser) {
+function Scorer({ user, setUser }) {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
@@ -99,11 +99,12 @@ function Scorer(user, setUser) {
   const uploadResume = async () => {
     if (!file) {
       alert("Please select a PDF");
+      return;
     }
     try {
       setLoading(true);
 
-      const coinResponse = await useCoins({coins: 10, action: "reume-scorer"})
+      const coinResponse = await useCoins({coins: 10, action: "resume-scorer"})
       setUser((prev)=>({
         ...prev, interviewCoin:coinResponse?.interviewCoin,
       }))
@@ -117,7 +118,11 @@ function Scorer(user, setUser) {
 
       setLoading(false);
     } catch (error) {
-      alert("Upload failed");
+      if (error.response?.status === 403) {
+        alert("Not enough Interview Coins.");
+      } else {
+        alert(error.response?.data?.message || "Upload failed");
+      }
       setLoading(false);
     }
   };
