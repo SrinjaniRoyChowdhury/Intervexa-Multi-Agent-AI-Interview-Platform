@@ -1,8 +1,8 @@
 import { FiDownload } from "react-icons/fi";
 import { useReactToPrint } from "react-to-print";
-import { useCoins } from "../../apis/user.api";
+import { deductCoins } from "../../apis/user.api.js";
 
-function DownloadBtn({ docRef, user, setUser }) {
+function DownloadBtn({ docRef, setUser }) {
   const handlePdf = useReactToPrint({
     contentRef: docRef,
     documentTitle: "IntervexaPDF",
@@ -10,12 +10,14 @@ function DownloadBtn({ docRef, user, setUser }) {
 
   const handleDownload = async () => {
     try {
-      const coinResponse = await useCoins({coins:10, action:"resume-builder"})
-
-      setUser((prev)=>({
-        ...prev, interviewCoin:coinResponse?.interviewCoin
-      }))
-
+      const coinResponse = await deductCoins({
+        coins: 10,
+        action: "download-pdf",
+      });
+      setUser((prev) => ({
+        ...prev,
+        interviewCoin: coinResponse?.interviewCoin,
+      }));
       handlePdf()
     } catch (error) {
       if(error.response?.status === 403) {

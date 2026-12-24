@@ -1,5 +1,5 @@
-import graph from "../graph/graph";
-import Interview from "../models/interview.model";
+import graph from "../graph/graph.js";
+import Interview from "../models/interview.model.js";
 
 export const startInterview = async (req, res) => {
   try {
