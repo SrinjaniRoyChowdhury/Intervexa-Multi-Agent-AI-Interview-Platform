@@ -14,6 +14,7 @@ function DownloadBtn({ docRef, setUser }) {
         coins: 10,
         action: "download-pdf",
       });
+      handlePdf()
       setUser((prev) => ({
         ...prev,
         interviewCoin: coinResponse?.interviewCoin,

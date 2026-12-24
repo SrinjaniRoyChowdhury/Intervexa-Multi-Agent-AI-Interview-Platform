@@ -112,7 +112,6 @@ function ResumeBuilder({ user , setUser }) {
               ? "bg-[#1B2A4A] text-white border border-[#1B2A4A]  cursor-not-allowed"
               : "bg-[#132448] text-white hover:border-black/40 hover:bg-[#263B63]"
             }`}>
-              {/* flex items-center justify-center gap-1.5 w-full py-2.5 bg-[#1B2A4A] text-white border border-[#1B2A4A] rounded-xl text-xs font-semibold hover:bg-[#263B63] hover:shadow-md active:scale-[0.98] transition-all duration-200 */}
               <FiArrowLeft />
               <span className='hidden sm:block'>Preview</span>
             </button>
