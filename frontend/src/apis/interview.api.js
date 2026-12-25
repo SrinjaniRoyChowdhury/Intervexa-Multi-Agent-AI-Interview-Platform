@@ -26,3 +26,12 @@ export const submitAnswer = async (data) => {
         return null
     }
 }
+
+export const getAllInterviews = async () => {
+    try {
+        const response = await api.get(`/api/interview/all`)
+        return response.data
+    } catch (error) {
+        return null
+    }
+}

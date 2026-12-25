@@ -1,3 +1,4 @@
+import redis from "../../../shared/redis/redis.js";
 import graph from "../graph/graph.js";
 import Interview from "../models/interview.model.js";
 
@@ -39,6 +40,8 @@ export const startInterview = async (req, res) => {
       currentQuestion: 0,
       status: "in-progress",
     });
+
+    await redis.del(`interviews:${userId}`)
 
     return res.status(200).json({
       success: true,
@@ -128,6 +131,8 @@ export const submitAnswer = async (req, res) => {
 
       await interview.save();
 
+      await redis.del(`interviews:${userId}`)
+
       return res.status(200).json({
         success: true,
         completed: true,
@@ -178,6 +183,153 @@ export const getInterview = async (req, res) => {
     });
   } catch (error) {
     console.log(error);
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+export const getAllInterviews = async (req, res) => {
+  try {
+    const userId = req.headers["x-user-id"];
+
+    const cache = await redis.get(`interview:${userId}`);
+
+    if (cache) {
+      console.log("Data served from Redis");
+      return res.status(200).json(JSON.parse(cache));
+    }
+
+    // Fetch interviews in descending order
+    const interviews = await Interview.find({ userId }).sort({
+      createdAt: -1,
+    });
+
+    const completed = interviews.filter(
+      (item) => item.status === "completed"
+    );
+
+    const totalQuestions = interviews.reduce(
+      (sum, item) => sum + (item.questions?.length || 0),
+      0
+    );
+
+    const averageScore =
+      completed.length > 0
+        ? Number(
+            (
+              completed.reduce(
+                (sum, item) => sum + (item.overallScore || 0),
+                0
+              ) / completed.length
+            ).toFixed(1)
+          )
+        : 0;
+
+    const stats = {
+      totalInterviews: interviews.length,
+      totalQuestions,
+      completed: completed.length,
+      averageScore,
+    };
+
+    // Calculate average skill scores
+    const getAverageData = (list) => {
+      const total = {
+        correctness: 0,
+        clarity: 0,
+        relevance: 0,
+        detail: 0,
+        efficiency: 0,
+        communication: 0,
+        problemSolving: 0,
+        creativity: 0,
+      };
+
+      if (!list.length) {
+        return Object.keys(total).map((key) => ({
+          skills: key,
+          score: 0,
+        }));
+      }
+
+      list.forEach((interview) => {
+        interview.questions.forEach((q) => {
+          const feedback = q.feedback || {};
+
+          total.correctness += feedback.correctness || 0;
+          total.clarity += feedback.clarity || 0;
+          total.relevance += feedback.relevance || 0;
+          total.detail += feedback.detail || 0;
+          total.efficiency += feedback.efficiency || 0;
+          total.communication += feedback.communication || 0;
+          total.problemSolving += feedback.problemSolving || 0;
+          total.creativity += feedback.creativity || 0;
+        });
+      });
+
+      const count = list.reduce(
+        (sum, item) => sum + item.questions.length,
+        0
+      );
+
+      if (count === 0) {
+        return Object.keys(total).map((key) => ({
+          skills: key,
+          score: 0,
+        }));
+      }
+
+      return [
+        { skills: "Correctness", score: Math.round(total.correctness / count) },
+        { skills: "Clarity", score: Math.round(total.clarity / count) },
+        { skills: "Relevance", score: Math.round(total.relevance / count) },
+        { skills: "Detail", score: Math.round(total.detail / count) },
+        { skills: "Efficiency", score: Math.round(total.efficiency / count) },
+        {
+          skills: "Communication",
+          score: Math.round(total.communication / count),
+        },
+        {
+          skills: "Problem solving",
+          score: Math.round(total.problemSolving / count),
+        },
+        { skills: "Creativity", score: Math.round(total.creativity / count) },
+      ];
+    };
+
+    // Separate technical and HR interviews
+    const technicalInterviews = completed.filter(
+      (item) => item.type === "technical"
+    );
+
+    const hrInterviews = completed.filter(
+      (item) => item.type === "hr"
+    );
+
+    const technicalData = getAverageData(technicalInterviews);
+    const hrData = getAverageData(hrInterviews);
+
+    const technicalCount = technicalInterviews.length;
+    const hrCount = hrInterviews.length;
+
+    const payload = {
+      success: true,
+      stats,
+      technicalData,
+      hrData,
+      technicalCount,
+      hrCount,
+    };
+
+    // Cache response for 10 minutes
+    await redis.set(
+      `interview:${userId}`,JSON.stringify(payload),"EX",600
+    );
+
+    return res.status(200).json(payload);
+  } catch (error) {
     return res.status(500).json({
       success: false,
       message: error.message,
