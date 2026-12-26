@@ -5,6 +5,7 @@ import {
   ResponsiveContainer,
   PolarGrid,
   PolarAngleAxis,
+  PolarRadiusAxis,
   Radar,
   Tooltip,
 } from "recharts";
@@ -39,7 +40,7 @@ function RadarCard({ title, data, color, index }) {
       <div className="absolute inset-0 bg-gradient-to-br from-[#EBD5B3]/[0.08] via-transparent to-[#F28C28]/[0.04] pointer-events-none" />
 
       <div className="relative">
-        <ResponsiveContainer width="100%" height={180}>
+        <ResponsiveContainer width="100%" height={180} minWidth={0}>
           <RadarChart data={data} cx="50%" cy="50%" outerRadius="68%">
             <PolarGrid
               stroke="rgba(235,213,179,0.20)"
@@ -53,6 +54,12 @@ function RadarCard({ title, data, color, index }) {
                 fontSize: 9,
                 fontWeight: 500,
               }}
+            />
+
+            <PolarRadiusAxis
+              domain={[0, 100]}
+              tick={false}
+              axisLine={false}
             />
 
             <Radar

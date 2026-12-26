@@ -19,7 +19,6 @@ import { setResume } from "../../redux/resumeSlice.js";
 import { startInterview } from "../../apis/interview.api.js";
 
 import api from "../../utils/axios.js";
-import { deductCoins } from "../../apis/user.api.js";
 
 function Step1setup({ user, setUser }) {
   const navigate = useNavigate();
@@ -52,16 +51,6 @@ function Step1setup({ user, setUser }) {
 
     try {
       setUploading(true);
-      // Deduct coins for resume processing.
-      const coinResponse = await deductCoins({
-        coins: 10,
-        action: "resume-scorer",
-      });
-
-      setUser((prev) => ({
-        ...prev,
-        interviewCoin: coinResponse?.interviewCoin,
-      }));
       const formData = new FormData();
       formData.append("resume", file);
 
@@ -72,15 +61,11 @@ function Step1setup({ user, setUser }) {
 
       alert("Resume uploaded successfully!");
     } catch (error) {
-      if (error.response?.status === 403) {
-        alert("Not enough Interview Coins.");
-      } else {
-        alert(
-          error.response?.data?.message ||
-            error.message ||
-            "Resume upload failed.",
-        );
-      }
+      alert(
+        error.response?.data?.message ||
+          error.message ||
+          "Resume upload failed.",
+      );
     } finally {
       setUploading(false);
     }
@@ -135,27 +120,13 @@ function Step1setup({ user, setUser }) {
         return;
       }
 
-      const coinResponse = await deductCoins({
-        coins: 50,
-        action: "start-interview",
-      });
-
-      setUser((prev) => ({
-        ...prev,
-        interviewCoin: coinResponse?.interviewCoin,
-      }));
-
       navigate(`/interview/${response.interviewId}`);
     } catch (error) {
-      if (error.response?.status === 403) {
-        alert("Not enough Interview Coins.");
-      } else {
-        alert(
-          error.response?.data?.message ||
-            error.message ||
-            "Failed to start the interview.",
-        );
-      }
+      alert(
+        error.response?.data?.message ||
+          error.message ||
+          "Failed to start the interview.",
+      );
     } finally {
       setInterviewStart(false);
     }

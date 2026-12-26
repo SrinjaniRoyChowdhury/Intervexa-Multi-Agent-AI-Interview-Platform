@@ -6,7 +6,6 @@ import { useState } from "react";
 import {
   FiArrowRight,
   FiFileText,
-  FiMap,
   FiMessageSquare,
   FiVideo,
   FiZap,
@@ -37,14 +36,6 @@ const agents = [
     icon: FiMessageSquare,
     number: "03",
     tag: "Performance Analysis",
-  },
-  {
-    title: "Roadmap Agent",
-    description:
-      "Follow an adaptive learning roadmap designed around your goals and weaknesses.",
-    icon: FiMap,
-    number: "04",
-    tag: "Personalized Growth",
   },
 ];
 
@@ -213,7 +204,7 @@ function Home({ setUser }) {
           </motion.div>
 
           {/* Agent Cards */}
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 md:grid-cols-3">
             {agents.map((agent, index) => (
               <motion.div
                 key={agent.title}

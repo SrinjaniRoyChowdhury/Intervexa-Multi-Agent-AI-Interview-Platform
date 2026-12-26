@@ -30,14 +30,15 @@ function Dashboard({ user, setUser }) {
   useEffect(() => {
     const fetchInterview = async () => {
       const response = await getAllInterviews();
+      if (!response) return;
       setStats(response.stats);
-      setTechnicalData(response.technicalData);
-      setHrData(response.hrData);
-      setTechnicalCount(response.technicalCount);
-      setHrCount(response.hrCount);
+      setTechnicalData(response.technicalData || []);
+      setHrData(response.hrData || []);
+      setTechnicalCount(response.technicalCount || 0);
+      setHrCount(response.hrCount || 0);
     };
     fetchInterview();
-  });
+  }, []);
 
   const handleLogout = async () => {
     try {

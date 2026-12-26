@@ -9,8 +9,3 @@ export const getCurrentUser = async () => {
         return null
     }
 }
-
-export const deductCoins = async (data) => {
-    const response = await api.post("/api/auth/use-coins", data)
-    return response.data
-}

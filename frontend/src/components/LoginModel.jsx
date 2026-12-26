@@ -13,7 +13,7 @@ function LoginModel({ onClose, setUser }) {
             const token = await result.user.getIdToken()
 
             const response = await api.post("/api/auth/login", {token})
-            setUser(response?.data)
+            setUser(response?.data?.user)
 
             onClose()
         } catch (error) {

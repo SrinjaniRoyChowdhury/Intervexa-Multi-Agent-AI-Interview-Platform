@@ -8,8 +8,6 @@ import {
   FiStar,
 } from "react-icons/fi";
 import { SiRobotframework } from "react-icons/si";
-import { GiTwoCoins } from "react-icons/gi";
-import { BsFillPlusCircleFill } from "react-icons/bs";
 import { useNavigate } from "react-router-dom";
 
 const NAV_ITEMS = [
@@ -164,42 +162,8 @@ function Sidebar({
         ))}
       </nav>
 
-      {/* Coins and Profile */}
+      {/* Profile */}
       <div className="border-t border-black/8 p-2.5 shrink-0">
-        <AnimatePresence>
-          {sidebarOpen && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.33 }}
-              onClick={() => navigate("/pricing")}
-              className="group flex cursor-pointer items-center justify-between gap-2.5 rounded-lg border border-white/10 bg-[#1B2A4A] backdrop-blur-2xl px-2.5 py-1.5 mb-2.5 transition-all hover:border-white/20 shadow-[0_8px_24px_rgba(0,0,0,0.2)]"
-            >
-              <div className="flex items-center gap-1.5">
-                <GiTwoCoins size={18} className="text-yellow-500 shrink-0" />
-
-                <div className="flex flex-col">
-                  <span className="text-[9px] uppercase tracking-wider text-white/40 font-medium">
-                    Interview Coins
-                  </span>
-
-                  <span className="text-xs font-bold text-white">
-                    {user?.interviewCoin ?? 0}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-center">
-                <BsFillPlusCircleFill
-                  size={16}
-                  className="text-white/70 transition-transform duration-200 group-hover:scale-110"
-                />
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
         {/* User Avatar */}
         <div
           className={`flex items-center gap-2 ${

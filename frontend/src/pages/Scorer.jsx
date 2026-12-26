@@ -12,7 +12,6 @@ import api from "../utils/axios.js";
 import { useDispatch, useSelector } from "react-redux";
 import { setResume } from "../redux/resumeSlice.js";
 import { PolarAngleAxis, RadialBar, RadialBarChart } from "recharts";
-import { deductCoins } from "../apis/user.api.js";
 
 const ScoreRing = ({ score }) => {
   const color = score >= 75 ? "#7c3aed" : score >= 50 ? "#f59e0b" : "#ef4444";
@@ -105,14 +104,6 @@ function Scorer({ setUser }) {
     try {
       setLoading(true);
 
-      const coinResponse = await deductCoins({
-        coins: 10,
-        action: "resume-scorer",
-      });
-      setUser((prev) => ({
-        ...prev,
-        interviewCoin: coinResponse?.interviewCoin,
-      }));
       const formData = new FormData();
       formData.append("resume", file);
 
@@ -121,11 +112,7 @@ function Scorer({ setUser }) {
       dispatch(setResume(response?.data?.data));
 
     } catch (error) {
-      if (error.response?.status === 403) {
-        alert("Not enough Interview Coins.");
-      } else {
-        alert(error.response?.data?.message || "Upload failed");
-      }
+      alert(error.response?.data?.message || "Upload failed");
     } finally {
       setLoading(false);
     }
